@@ -1,0 +1,589 @@
+/* =========================================================
+   원두 쇼핑몰 - 파스텔 톤 공통 스타일
+   팔레트
+     --cream      #FFF8F2  배경
+     --latte      #C9A27E  중간 브라운(보더/포인트)
+     --blush      #FFD9C7  파스텔 핑크(포인트)
+     --mocha      #5B4636  진한 텍스트
+     --mint       #BFE3D0  라이트로스팅 뱃지
+   폰트: Jua(제목, 둥글둥글한 손글씨 느낌) + Noto Sans KR(본문)
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  --cream: #fff8f2;
+  --cream-soft: #fffdfb;
+  --latte: #c9a27e;
+  --latte-dark: #a9805d;
+  --blush: #ffd9c7;
+  --blush-deep: #ffc1a8;
+  --mocha: #5b4636;
+  --mocha-light: #8a7361;
+  --mint: #bfe3d0;
+  --shadow: rgba(91, 70, 54, 0.1);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--mocha);
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo, .btn-display {
+  font-family: "Jua", "Noto Sans KR", sans-serif;
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------------- 헤더 ---------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream-soft);
+  border-bottom: 1px solid var(--blush);
+  padding: 14px 24px;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 26px;
+  color: var(--latte-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--blush);
+}
+
+.nav-links .nav-cta {
+  background: var(--latte);
+  color: #fff;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--latte-dark);
+}
+
+/* ---------------- 히어로 (시그니처 요소: 김 올라오는 컵) ---------------- */
+.hero {
+  max-width: 1080px;
+  margin: 40px auto 16px;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 70%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-text h1 {
+  font-size: 38px;
+  margin: 0 0 10px;
+  color: var(--mocha);
+}
+
+.hero-text p {
+  margin: 0;
+  color: var(--mocha-light);
+  font-size: 15px;
+}
+
+.cup-wrap {
+  position: relative;
+  width: 110px;
+  height: 100px;
+}
+
+.cup {
+  font-size: 64px;
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+}
+
+.steam {
+  position: absolute;
+  top: -6px;
+  left: 38px;
+  width: 6px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  filter: blur(2px);
+  animation: steam-rise 2.4s ease-in-out infinite;
+}
+
+.steam.steam-2 {
+  left: 56px;
+  animation-delay: 0.6s;
+}
+
+.steam.steam-3 {
+  left: 47px;
+  animation-delay: 1.2s;
+  height: 20px;
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-30px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---------------- 섹션 타이틀 ---------------- */
+.section-title {
+  max-width: 1080px;
+  margin: 36px auto 18px;
+  padding: 0 32px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-title h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.section-title span {
+  color: var(--mocha-light);
+  font-size: 13px;
+}
+
+/* ---------------- 상품 카드 그리드 ---------------- */
+.product-grid {
+  max-width: 1080px;
+  margin: 0 auto 48px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product-card {
+  background: var(--cream-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 26px var(--shadow);
+}
+
+.product-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumb .placeholder {
+  font-size: 48px;
+}
+
+.product-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.product-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.product-origin {
+  font-size: 13px;
+  color: var(--mocha-light);
+}
+
+.product-price {
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--latte-dark);
+}
+
+/* 원두 모양 뱃지 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.badge::before {
+  content: "🫘";
+  font-size: 11px;
+}
+
+.badge-light {
+  background: var(--mint);
+  color: #2f5b45;
+}
+
+.badge-medium {
+  background: var(--blush);
+  color: var(--latte-dark);
+}
+
+.badge-dark {
+  background: var(--mocha);
+  color: #fff;
+}
+
+/* ---------------- 빈 상태 ---------------- */
+.empty-state {
+  max-width: 1080px;
+  margin: 60px auto;
+  padding: 60px 32px;
+  text-align: center;
+  color: var(--mocha-light);
+  background: var(--cream-soft);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state .emoji {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ---------------- 폼 / 카드 박스 ---------------- */
+.form-page {
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 36px 32px;
+  background: var(--cream-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.form-page.wide {
+  max-width: 620px;
+}
+
+.form-page h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--mocha-light);
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--blush);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--mocha);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--latte);
+}
+
+.field input[type="file"] {
+  width: 100%;
+  font-size: 13px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--latte);
+  color: #fff;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--latte-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--mocha-light);
+  color: var(--mocha);
+}
+
+.btn-outline:hover {
+  background: var(--blush);
+}
+
+.btn-danger {
+  background: #e88b78;
+}
+
+.btn-danger:hover {
+  background: #d9714d;
+}
+
+.btn-small {
+  width: auto;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* ---------------- 플래시 메시지 ---------------- */
+.flash-wrap {
+  max-width: 1080px;
+  margin: 16px auto 0;
+  padding: 0 32px;
+}
+
+.flash {
+  background: var(--mint);
+  color: #2f5b45;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ---------------- 상품 상세 ---------------- */
+.detail-wrap {
+  max-width: 880px;
+  margin: 40px auto 60px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.detail-image {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-image .placeholder {
+  font-size: 80px;
+}
+
+.detail-info h1 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.detail-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--latte-dark);
+  margin: 12px 0 20px;
+}
+
+.detail-desc {
+  color: var(--mocha-light);
+  white-space: pre-line;
+  margin-bottom: 24px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--mocha-light);
+}
+
+/* ---------------- 관리자 테이블 ---------------- */
+.admin-table-wrap {
+  max-width: 1080px;
+  margin: 0 auto 60px;
+  padding: 0 32px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cream-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid var(--blush);
+}
+
+.admin-table th {
+  background: var(--blush);
+  color: var(--latte-dark);
+}
+
+.admin-table img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.admin-top-bar {
+  max-width: 1080px;
+  margin: 32px auto 18px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------------- 푸터 ---------------- */
+.site-footer {
+  text-align: center;
+  padding: 30px 0 40px;
+  color: var(--mocha-light);
+  font-size: 12px;
+}
+
+/* ---------------- 반응형 ---------------- */
+@media (max-width: 800px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .detail-wrap {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 32px 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+  .hero-text h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam {
+    animation: none;
+    opacity: 0.5;
+  }
+}

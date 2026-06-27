@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}원두 등록 - 포근원두{% endblock %}
+
+{% block content %}
+  <div class="form-page wide">
+    <h2>🫘 새 원두 등록</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label for="name">원두 이름 *</label>
+        <input type="text" id="name" name="name" placeholder="예) 에티오피아 예가체프" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="origin">산지</label>
+          <input type="text" id="origin" name="origin" placeholder="예) 에티오피아">
+        </div>
+        <div class="field">
+          <label for="roast_level">로스팅 단계</label>
+          <select id="roast_level" name="roast_level">
+            <option value="라이트">라이트 로스팅</option>
+            <option value="미디엄" selected>미디엄 로스팅</option>
+            <option value="다크">다크 로스팅</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price">가격(원) *</label>
+        <input type="number" id="price" name="price" placeholder="예) 18000" min="0" required>
+      </div>
+
+      <div class="field">
+        <label for="description">상세 설명</label>
+        <textarea id="description" name="description" placeholder="맛, 향, 추천하는 추출 방법 등을 적어주세요."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="image">원두 사진</label>
+        <input type="file" id="image" name="image" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn">등록하기</button>
+    </form>
+  </div>
+{% endblock %}

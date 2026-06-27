@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}포근원두 - 오늘의 원두{% endblock %}
+
+{% block content %}
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>포근하게 내린, 오늘의 원두</h1>
+      <p>산지부터 로스팅까지, 작은 카페의 마음으로 한 봉지씩 골랐어요.</p>
+    </div>
+    <div class="cup-wrap">
+      <span class="steam"></span>
+      <span class="steam steam-2"></span>
+      <span class="steam steam-3"></span>
+      <span class="cup">☕</span>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>전체 원두</h2>
+    <span>{{ products|length }}개의 원두</span>
+  </div>
+
+  {% if products|length == 0 %}
+    <div class="empty-state">
+      <span class="emoji">🫘</span>
+      아직 등록된 원두가 없어요.<br>
+      관리자 페이지에서 첫 원두를 등록해보세요!
+    </div>
+  {% else %}
+    <div class="product-grid">
+      {% for product in products %}
+        <a class="product-card" href="{{ url_for('product_detail', product_id=product['id']) }}">
+          <div class="product-thumb">
+            {% if product['image_filename'] %}
+              <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}">
+            {% else %}
+              <span class="placeholder">🫘</span>
+            {% endif %}
+          </div>
+          <div class="product-body">
+            {% if product['roast_level'] %}
+              <span class="badge {{ roast_badge.get(product['roast_level'], 'badge-medium') }}">{{ product['roast_level'] }}</span>
+            {% endif %}
+            <p class="product-name">{{ product['name'] }}</p>
+            {% if product['origin'] %}
+              <p class="product-origin">📍 {{ product['origin'] }}</p>
+            {% endif %}
+            <p class="product-price">{{ "{:,}".format(product['price']) }}원</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+{% endblock %}
