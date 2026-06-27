@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}관리자 대시보드 - 포근원두{% endblock %}
+
+{% block content %}
+  <div class="admin-top-bar">
+    <h2 style="margin:0;">🫘 상품 관리</h2>
+    <a href="{{ url_for('add_product') }}" class="btn btn-small">+ 새 원두 등록</a>
+  </div>
+
+  <div class="admin-table-wrap">
+    {% if products|length == 0 %}
+      <div class="empty-state">
+        <span class="emoji">🫘</span>
+        등록된 상품이 없어요. 새 원두를 등록해보세요!
+      </div>
+    {% else %}
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>이미지</th>
+            <th>이름</th>
+            <th>산지</th>
+            <th>로스팅</th>
+            <th>가격</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+            <tr>
+              <td>
+                {% if product['image_filename'] %}
+                  <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}">
+                {% else %}
+                  🫘
+                {% endif %}
+              </td>
+              <td>{{ product['name'] }}</td>
+              <td>{{ product['origin'] or '-' }}</td>
+              <td>{{ product['roast_level'] or '-' }}</td>
+              <td>{{ "{:,}".format(product['price']) }}원</td>
+              <td>
+                <form method="POST" action="{{ url_for('delete_product', product_id=product['id']) }}"
+                      onsubmit="return confirm('정말 삭제하시겠어요?');">
+                  <button type="submit" class="btn btn-danger btn-small">삭제</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

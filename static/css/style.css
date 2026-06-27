@@ -1,29 +1,31 @@
 /* =========================================================
-   원두 쇼핑몰 - 파스텔 톤 공통 스타일
+   원두 쇼핑몰 - 우드 톤 공통 스타일
    팔레트
-     --cream      #FFF8F2  배경
-     --latte      #C9A27E  중간 브라운(보더/포인트)
-     --blush      #FFD9C7  파스텔 핑크(포인트)
-     --mocha      #5B4636  진한 텍스트
-     --mint       #BFE3D0  라이트로스팅 뱃지
-   폰트: Jua(제목, 둥글둥글한 손글씨 느낌) + Noto Sans KR(본문)
+     --paper       #F6EFE3  배경(원목 종이 느낌의 밝은 베이지)
+     --paper-soft  #FCF8EF  카드/박스 배경
+     --oak         #C8A06A  밝은 오크(포인트/보더)
+     --walnut      #8A5A35  중간 우드(버튼/포인트)
+     --walnut-dark #4E3324  진한 월넛(텍스트)
+     --espresso    #2E1F16  가장 진한 원목 (헤더/푸터 바)
+     --brass       #B9883D  황동색 강조(가격/뱃지)
+   폰트: Gowun Batang(제목, 따뜻한 명조 느낌) + Noto Sans KR(본문)
+   시그니처 요소: 나뭇결 줄무늬가 보이는 히어로 패널 + 김 나는 컵
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap");
 
 :root {
-  --cream: #fff8f2;
-  --cream-soft: #fffdfb;
-  --latte: #c9a27e;
-  --latte-dark: #a9805d;
-  --blush: #ffd9c7;
-  --blush-deep: #ffc1a8;
-  --mocha: #5b4636;
-  --mocha-light: #8a7361;
-  --mint: #bfe3d0;
-  --shadow: rgba(91, 70, 54, 0.1);
-  --radius-lg: 24px;
-  --radius-md: 16px;
+  --paper: #f6efe3;
+  --paper-soft: #fcf8ef;
+  --oak: #c8a06a;
+  --oak-light: #e3c89a;
+  --walnut: #8a5a35;
+  --walnut-dark: #4e3324;
+  --espresso: #2e1f16;
+  --brass: #b9883d;
+  --shadow: rgba(46, 31, 22, 0.14);
+  --radius-lg: 20px;
+  --radius-md: 14px;
 }
 
 * {
@@ -32,15 +34,15 @@
 
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--mocha);
+  background: var(--paper);
+  color: var(--walnut-dark);
   font-family: "Noto Sans KR", sans-serif;
   line-height: 1.6;
 }
 
-h1, h2, h3, .logo, .btn-display {
-  font-family: "Jua", "Noto Sans KR", sans-serif;
-  font-weight: 400;
+h1, h2, h3, .logo {
+  font-family: "Gowun Batang", "Noto Sans KR", serif;
+  font-weight: 700;
 }
 
 a {
@@ -53,13 +55,13 @@ img {
   display: block;
 }
 
-/* ---------------- 헤더 ---------------- */
+/* ---------------- 헤더 (어두운 원목 바) ---------------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--cream-soft);
-  border-bottom: 1px solid var(--blush);
+  background: var(--espresso);
+  border-bottom: 3px solid var(--brass);
   padding: 14px 24px;
 }
 
@@ -73,7 +75,7 @@ img {
 
 .logo {
   font-size: 26px;
-  color: var(--latte-dark);
+  color: var(--oak-light);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -89,45 +91,78 @@ img {
 .nav-links a {
   padding: 8px 14px;
   border-radius: 999px;
+  color: var(--paper-soft);
   transition: background 0.2s ease;
 }
 
 .nav-links a:hover {
-  background: var(--blush);
+  background: rgba(201, 160, 106, 0.25);
 }
 
 .nav-links .nav-cta {
-  background: var(--latte);
-  color: #fff;
+  background: var(--brass);
+  color: var(--espresso);
+  font-weight: 700;
 }
 
 .nav-links .nav-cta:hover {
-  background: var(--latte-dark);
+  background: var(--oak-light);
 }
 
-/* ---------------- 히어로 (시그니처 요소: 김 올라오는 컵) ---------------- */
+/* ---------------- 히어로 (시그니처: 나뭇결 패널 + 김 올라오는 컵) ---------------- */
 .hero {
   max-width: 1080px;
   margin: 40px auto 16px;
   padding: 48px 32px;
-  background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 70%);
   border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
+  background: var(--walnut);
+  box-shadow: 0 10px 28px var(--shadow);
+}
+
+/* 나뭇결처럼 보이는 미세한 줄무늬 패턴 (반복 그라디언트로 표현) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      100deg,
+      rgba(46, 31, 22, 0.18) 0px,
+      rgba(46, 31, 22, 0.18) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-text h1 {
-  font-size: 38px;
+  font-size: 36px;
   margin: 0 0 10px;
-  color: var(--mocha);
+  color: var(--paper-soft);
 }
 
 .hero-text p {
   margin: 0;
-  color: var(--mocha-light);
+  color: var(--oak-light);
   font-size: 15px;
 }
 
@@ -135,6 +170,7 @@ img {
   position: relative;
   width: 110px;
   height: 100px;
+  z-index: 1;
 }
 
 .cup {
@@ -150,7 +186,7 @@ img {
   left: 38px;
   width: 6px;
   height: 26px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 248, 235, 0.8);
   border-radius: 6px;
   filter: blur(2px);
   animation: steam-rise 2.4s ease-in-out infinite;
@@ -194,10 +230,11 @@ img {
 .section-title h2 {
   font-size: 24px;
   margin: 0;
+  color: var(--walnut-dark);
 }
 
 .section-title span {
-  color: var(--mocha-light);
+  color: var(--walnut);
   font-size: 13px;
 }
 
@@ -212,10 +249,11 @@ img {
 }
 
 .product-card {
-  background: var(--cream-soft);
+  background: var(--paper-soft);
+  border: 1px solid var(--oak-light);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 6px 18px var(--shadow);
+  box-shadow: 0 6px 16px var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -224,12 +262,13 @@ img {
 .product-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 14px 26px var(--shadow);
+  border-color: var(--brass);
 }
 
 .product-thumb {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: var(--blush);
+  background: var(--oak-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,21 +297,22 @@ img {
   font-size: 17px;
   font-weight: 700;
   margin: 0;
+  font-family: "Gowun Batang", serif;
 }
 
 .product-origin {
   font-size: 13px;
-  color: var(--mocha-light);
+  color: var(--walnut);
 }
 
 .product-price {
   margin-top: auto;
   font-size: 17px;
   font-weight: 700;
-  color: var(--latte-dark);
+  color: var(--brass);
 }
 
-/* 원두 모양 뱃지 */
+/* 원두 모양 뱃지 (로스팅 단계별 우드 명도 차이로 표현) */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -289,18 +329,18 @@ img {
 }
 
 .badge-light {
-  background: var(--mint);
-  color: #2f5b45;
+  background: var(--oak-light);
+  color: var(--walnut-dark);
 }
 
 .badge-medium {
-  background: var(--blush);
-  color: var(--latte-dark);
+  background: var(--oak);
+  color: #fff;
 }
 
 .badge-dark {
-  background: var(--mocha);
-  color: #fff;
+  background: var(--espresso);
+  color: var(--oak-light);
 }
 
 /* ---------------- 빈 상태 ---------------- */
@@ -309,8 +349,9 @@ img {
   margin: 60px auto;
   padding: 60px 32px;
   text-align: center;
-  color: var(--mocha-light);
-  background: var(--cream-soft);
+  color: var(--walnut);
+  background: var(--paper-soft);
+  border: 1px solid var(--oak-light);
   border-radius: var(--radius-lg);
 }
 
@@ -325,7 +366,8 @@ img {
   max-width: 480px;
   margin: 60px auto;
   padding: 36px 32px;
-  background: var(--cream-soft);
+  background: var(--paper-soft);
+  border: 1px solid var(--oak-light);
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 24px var(--shadow);
 }
@@ -337,6 +379,7 @@ img {
 .form-page h2 {
   margin-top: 0;
   text-align: center;
+  color: var(--walnut-dark);
 }
 
 .field {
@@ -347,7 +390,7 @@ img {
   display: block;
   font-size: 13px;
   margin-bottom: 6px;
-  color: var(--mocha-light);
+  color: var(--walnut);
 }
 
 .field input[type="text"],
@@ -357,19 +400,19 @@ img {
 .field textarea {
   width: 100%;
   padding: 11px 14px;
-  border: 1.5px solid var(--blush);
+  border: 1.5px solid var(--oak-light);
   border-radius: var(--radius-md);
   background: #fff;
   font-family: inherit;
   font-size: 14px;
-  color: var(--mocha);
+  color: var(--walnut-dark);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--latte);
+  border-color: var(--brass);
 }
 
 .field input[type="file"] {
@@ -394,8 +437,8 @@ img {
   padding: 13px;
   border: none;
   border-radius: 999px;
-  background: var(--latte);
-  color: #fff;
+  background: var(--walnut);
+  color: var(--paper-soft);
   font-family: "Noto Sans KR", sans-serif;
   font-size: 15px;
   font-weight: 700;
@@ -405,25 +448,25 @@ img {
 }
 
 .btn:hover {
-  background: var(--latte-dark);
+  background: var(--espresso);
 }
 
 .btn-outline {
   background: transparent;
-  border: 1.5px solid var(--mocha-light);
-  color: var(--mocha);
+  border: 1.5px solid var(--walnut);
+  color: var(--walnut-dark);
 }
 
 .btn-outline:hover {
-  background: var(--blush);
+  background: var(--oak-light);
 }
 
 .btn-danger {
-  background: #e88b78;
+  background: #9c4a36;
 }
 
 .btn-danger:hover {
-  background: #d9714d;
+  background: #7a3526;
 }
 
 .btn-small {
@@ -440,8 +483,9 @@ img {
 }
 
 .flash {
-  background: var(--mint);
-  color: #2f5b45;
+  background: var(--oak-light);
+  color: var(--walnut-dark);
+  border-left: 4px solid var(--brass);
   padding: 12px 18px;
   border-radius: var(--radius-md);
   font-size: 14px;
@@ -461,7 +505,8 @@ img {
 .detail-image {
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
-  background: var(--blush);
+  background: var(--oak-light);
+  border: 1px solid var(--oak);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -481,17 +526,18 @@ img {
 .detail-info h1 {
   font-size: 28px;
   margin: 10px 0;
+  color: var(--walnut-dark);
 }
 
 .detail-price {
   font-size: 24px;
   font-weight: 700;
-  color: var(--latte-dark);
+  color: var(--brass);
   margin: 12px 0 20px;
 }
 
 .detail-desc {
-  color: var(--mocha-light);
+  color: var(--walnut);
   white-space: pre-line;
   margin-bottom: 24px;
 }
@@ -500,7 +546,7 @@ img {
   display: inline-block;
   margin-top: 24px;
   font-size: 13px;
-  color: var(--mocha-light);
+  color: var(--walnut);
 }
 
 /* ---------------- 관리자 테이블 ---------------- */
@@ -513,10 +559,11 @@ img {
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--cream-soft);
+  background: var(--paper-soft);
+  border: 1px solid var(--oak-light);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 6px 18px var(--shadow);
+  box-shadow: 0 6px 16px var(--shadow);
 }
 
 .admin-table th,
@@ -524,12 +571,12 @@ img {
   padding: 12px 16px;
   text-align: left;
   font-size: 14px;
-  border-bottom: 1px solid var(--blush);
+  border-bottom: 1px solid var(--oak-light);
 }
 
 .admin-table th {
-  background: var(--blush);
-  color: var(--latte-dark);
+  background: var(--walnut-dark);
+  color: var(--oak-light);
 }
 
 .admin-table img {
@@ -548,11 +595,16 @@ img {
   align-items: center;
 }
 
+.admin-top-bar h2 {
+  color: var(--walnut-dark);
+}
+
 /* ---------------- 푸터 ---------------- */
 .site-footer {
   text-align: center;
-  padding: 30px 0 40px;
-  color: var(--mocha-light);
+  padding: 26px 0 40px;
+  color: var(--paper-soft);
+  background: var(--espresso);
   font-size: 12px;
 }
 
